@@ -10,13 +10,8 @@
   <body>
     {% assign author = site.author %}
     <a class="skip-link" href="#main">Skip to content</a>
-    <div class="sheet">
-      <header class="identity">
-        <h1>{{ page.title | escape }}</h1>
-        <p>Network security and machine learning</p>
-      </header>
-
-      <aside class="profile" aria-label="Profile">
+    <div class="page">
+      <header class="profile">
         {% if author.avatar %}
           {% assign portrait = author.avatar %}
           {% unless portrait contains '://' %}
@@ -24,48 +19,56 @@
           {% endunless %}
           <img class="portrait" src="{{ portrait | escape }}" alt="Portrait of {{ page.title | escape }}">
         {% endif %}
-        {% if author.location %}<p class="location">{{ author.location | escape }}</p>{% endif %}
-        <nav class="profile-links" aria-label="Contact and academic links">
-          {% if author.email %}<a href="mailto:{{ author.email | escape }}">Email</a>{% endif %}
-          {% for link in site.data.navigation.main %}
-            {% unless link.url == '/publications/' %}
+        <div>
+          <h1>{{ page.title | escape }}</h1>
+          <p>Network security and machine learning</p>
+          {% if author.location %}<p>{{ author.location | escape }}</p>{% endif %}
+          {% if author.email %}<p>Email: <a href="mailto:{{ author.email | escape }}">{{ author.email | escape }}</a></p>{% endif %}
+          <nav class="profile-links" aria-label="Academic links">
+            {% for link in site.data.navigation.main %}
               <a href="{{ link.url | relative_url }}">{{ link.title | escape }}</a>
-            {% endunless %}
-          {% endfor %}
-          {% if author.orcid %}<a href="{{ author.orcid | escape }}">ORCID</a>{% endif %}
-        </nav>
-      </aside>
+            {% endfor %}
+            {% if author.github %}<a href="https://github.com/{{ author.github | escape }}">GitHub</a>{% endif %}
+            {% if author.orcid %}<a href="{{ author.orcid | escape }}">ORCID</a>{% endif %}
+          </nav>
+        </div>
+      </header>
 
-      <main id="main" class="main-content">
-        <section class="research" aria-labelledby="research-title">
-          <h2 id="research-title">Research</h2>
-          <p>I study how encrypted network flows and DNS activity can reveal malicious behavior. My work uses machine learning to analyze traffic patterns and graph models to identify malicious domains.</p>
-          {{ content }}
-        </section>
+      <main id="main">
+        {{ content }}
 
-        {% assign recent_publications = site.publications | sort: 'date' | reverse %}
-        {% if recent_publications.size > 0 %}
-          <section class="publications" aria-labelledby="publications-title">
-            <div class="section-heading">
-              <h2 id="publications-title">Recent publications</h2>
-              <a href="{{ '/publications/' | relative_url }}">Full list</a>
-            </div>
-            <ol class="bibliography" role="list">
-              {% for publication in recent_publications limit: 4 %}
+        {% assign publications = site.publications | sort: 'date' | reverse %}
+        {% if publications.size > 0 %}
+          <section aria-labelledby="publications-title">
+            <h2 id="publications-title">Publications</h2>
+            <ul class="bibliography">
+              {% for publication in publications %}
                 <li>
-                  <time datetime="{{ publication.date | date: '%Y-%m-%d' }}">{{ publication.date | date: '%Y' }}</time>
-                  <div class="citation">
-                    <h3><a href="{{ publication.url | relative_url }}">{{ publication.title | escape }}</a></h3>
-                    {% if publication.venue %}<p class="venue">{{ publication.venue | escape }}</p>{% endif %}
-                  </div>
+                  <a href="{{ publication.url | relative_url }}">{{ publication.title | escape }}</a><br>
+                  {% if publication.venue %}<cite>{{ publication.venue | escape }}</cite>, {% endif %}
+                  <time datetime="{{ publication.date | date: '%Y-%m-%d' }}">{{ publication.date | date: '%Y' }}</time>.
                   {% if publication.paperurl %}
-                    <a class="paper" href="{{ publication.paperurl | relative_url | escape }}" aria-label="PDF: {{ publication.title | escape }}">PDF</a>
+                    <a href="{{ publication.paperurl | relative_url | escape }}" aria-label="PDF: {{ publication.title | escape }}">PDF</a>
                   {% endif %}
                 </li>
               {% endfor %}
-            </ol>
+            </ul>
           </section>
         {% endif %}
+
+        {% for section in page.sections %}
+          {% assign entries = section.entries | compact %}
+          {% if entries.size > 0 %}
+            <section>
+              <h2>{{ section.title | escape }}</h2>
+              <ul>
+                {% for entry in entries %}
+                  <li>{{ entry | escape }}</li>
+                {% endfor %}
+              </ul>
+            </section>
+          {% endif %}
+        {% endfor %}
       </main>
 
       <footer class="site-footer">
