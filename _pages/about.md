@@ -3,6 +3,10 @@ permalink: /
 layout: research-home
 title: "Hao Fu"
 description: "Hao Fu’s research on encrypted traffic analysis, malicious domain detection, and machine learning for network security."
+position: "Postdoctoral Researcher at Virginia Tech"
+advisor:
+  name: Peng Gao
+  url: "https://people.cs.vt.edu/penggao/index.html"
 header:
   image: profile.jpg
 author_profile: false
