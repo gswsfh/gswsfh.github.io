@@ -10,29 +10,13 @@
   <body>
     {% assign author = site.author %}
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
-      <div class="page-width header-inner">
-        <a class="wordmark" href="{{ '/' | relative_url }}" aria-current="page">{{ page.title | escape }}</a>
-        <nav aria-label="Primary">
-          {% for link in site.data.navigation.main %}
-            <a href="{{ link.url | relative_url }}">{{ link.title | escape }}</a>
-          {% endfor %}
-        </nav>
-      </div>
-    </header>
+    <div class="sheet">
+      <header class="identity">
+        <h1>{{ page.title | escape }}</h1>
+        <p>Network security and machine learning</p>
+      </header>
 
-    <main id="main" class="page-width">
-      <section class="intro" aria-labelledby="name">
-        <div class="intro-copy">
-          <h1 id="name">{{ page.title | escape }}</h1>
-          <p>I use machine learning to study network security, focusing on encrypted traffic analysis and malicious domain detection.</p>
-          {{ content }}
-          <div class="profile-links">
-            {% if author.email %}<a href="mailto:{{ author.email | escape }}">Email</a>{% endif %}
-            {% if author.orcid %}<a href="{{ author.orcid | escape }}">ORCID</a>{% endif %}
-            {% if author.location %}<span>{{ author.location | escape }}</span>{% endif %}
-          </div>
-        </div>
+      <aside class="profile" aria-label="Profile">
         {% if author.avatar %}
           {% assign portrait = author.avatar %}
           {% unless portrait contains '://' %}
@@ -40,44 +24,55 @@
           {% endunless %}
           <img class="portrait" src="{{ portrait | escape }}" alt="Portrait of {{ page.title | escape }}">
         {% endif %}
-      </section>
+        {% if author.location %}<p class="location">{{ author.location | escape }}</p>{% endif %}
+        <nav class="profile-links" aria-label="Contact and academic links">
+          {% if author.email %}<a href="mailto:{{ author.email | escape }}">Email</a>{% endif %}
+          {% for link in site.data.navigation.main %}
+            {% unless link.url == '/publications/' %}
+              <a href="{{ link.url | relative_url }}">{{ link.title | escape }}</a>
+            {% endunless %}
+          {% endfor %}
+          {% if author.orcid %}<a href="{{ author.orcid | escape }}">ORCID</a>{% endif %}
+        </nav>
+      </aside>
 
-      {% assign recent_publications = site.publications | sort: 'date' | reverse %}
-      {% if recent_publications.size > 0 %}
-        <section class="publications" aria-labelledby="publications-title">
-          <div class="section-heading">
-            <h2 id="publications-title">Recent publications</h2>
-            <a href="{{ '/publications/' | relative_url }}">All publications</a>
-          </div>
-          <ul class="publication-list">
-            {% for publication in recent_publications limit: 3 %}
-              <li>
-                <h3><a href="{{ publication.url | relative_url }}">{{ publication.title | escape }}</a></h3>
-                <p class="publication-meta">
-                  {% if publication.venue %}<span>{{ publication.venue | escape }}</span>{% endif %}
-                  <span class="publication-reference">
-                    <time datetime="{{ publication.date | date: '%Y-%m-%d' }}">{{ publication.date | date: '%Y' }}</time>
-                    {% if publication.paperurl %}
-                      <a href="{{ publication.paperurl | relative_url | escape }}" aria-label="Read paper: {{ publication.title | escape }}">Paper</a>
-                    {% endif %}
-                  </span>
-                </p>
-              </li>
-            {% endfor %}
-          </ul>
+      <main id="main" class="main-content">
+        <section class="research" aria-labelledby="research-title">
+          <h2 id="research-title">Research</h2>
+          <p>I study how encrypted network flows and DNS activity can reveal malicious behavior. My work uses machine learning to analyze traffic patterns and graph models to identify malicious domains.</p>
+          {{ content }}
         </section>
-      {% endif %}
-    </main>
 
-    <footer class="site-footer">
-      <div class="page-width footer-inner">
-        <p>&copy; {{ site.time | date: '%Y' }} {{ page.title | escape }}</p>
-        <div class="profile-links">
-          <a href="{{ '/sitemap/' | relative_url }}">Sitemap</a>
-          <button id="theme-toggle" type="button" aria-pressed="false" hidden>Dark mode</button>
-        </div>
-      </div>
-    </footer>
+        {% assign recent_publications = site.publications | sort: 'date' | reverse %}
+        {% if recent_publications.size > 0 %}
+          <section class="publications" aria-labelledby="publications-title">
+            <div class="section-heading">
+              <h2 id="publications-title">Recent publications</h2>
+              <a href="{{ '/publications/' | relative_url }}">Full list</a>
+            </div>
+            <ol class="bibliography" role="list">
+              {% for publication in recent_publications limit: 4 %}
+                <li>
+                  <time datetime="{{ publication.date | date: '%Y-%m-%d' }}">{{ publication.date | date: '%Y' }}</time>
+                  <div class="citation">
+                    <h3><a href="{{ publication.url | relative_url }}">{{ publication.title | escape }}</a></h3>
+                    {% if publication.venue %}<p class="venue">{{ publication.venue | escape }}</p>{% endif %}
+                  </div>
+                  {% if publication.paperurl %}
+                    <a class="paper" href="{{ publication.paperurl | relative_url | escape }}" aria-label="PDF: {{ publication.title | escape }}">PDF</a>
+                  {% endif %}
+                </li>
+              {% endfor %}
+            </ol>
+          </section>
+        {% endif %}
+      </main>
+
+      <footer class="site-footer">
+        <a href="{{ '/sitemap/' | relative_url }}">Sitemap</a>
+        <button id="theme-toggle" type="button" aria-pressed="false" hidden>Dark mode</button>
+      </footer>
+    </div>
     <script>
       const themeToggle = document.getElementById('theme-toggle');
       const colorPreference = window.matchMedia('(prefers-color-scheme: dark)');
