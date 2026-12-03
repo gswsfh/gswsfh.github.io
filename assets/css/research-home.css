@@ -53,6 +53,7 @@ a { color: var(--link); }
   order: 1;
   width: clamp(4.5rem, 14vw, 7.5rem);
   aspect-ratio: 5 / 6;
+  border-radius: 50%;
   object-fit: cover;
 }
 
