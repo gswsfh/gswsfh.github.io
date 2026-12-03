@@ -17,7 +17,6 @@
           {% for link in site.data.navigation.main %}
             <a href="{{ link.url | relative_url }}">{{ link.title | escape }}</a>
           {% endfor %}
-          <button id="theme-toggle" type="button" aria-pressed="false" hidden>Dark mode</button>
         </nav>
       </div>
     </header>
@@ -25,13 +24,13 @@
     <main id="main" class="page-width">
       <section class="intro" aria-labelledby="name">
         <div class="intro-copy">
-          <p class="section-label">Network security research</p>
           <h1 id="name">{{ page.title | escape }}</h1>
-          <p class="intro-lead">I study how machine learning can detect threats in encrypted network traffic and DNS.</p>
-          <div class="intro-description">{{ content }}</div>
-          <div class="intro-actions">
-            <a class="button button-primary" href="{{ '/publications/' | relative_url }}">Explore publications</a>
-            <a class="button button-secondary" href="{{ '/cv/' | relative_url }}">View CV</a>
+          <p>I use machine learning to study network security, focusing on encrypted traffic analysis and malicious domain detection.</p>
+          {{ content }}
+          <div class="profile-links">
+            {% if author.email %}<a href="mailto:{{ author.email | escape }}">Email</a>{% endif %}
+            {% if author.orcid %}<a href="{{ author.orcid | escape }}">ORCID</a>{% endif %}
+            {% if author.location %}<span>{{ author.location | escape }}</span>{% endif %}
           </div>
         </div>
         {% if author.avatar %}
@@ -39,37 +38,8 @@
           {% unless portrait contains '://' %}
             {% assign portrait = portrait | prepend: '/images/' | relative_url %}
           {% endunless %}
-          <figure class="portrait">
-            <div class="portrait-frame">
-              <img src="{{ portrait | escape }}" alt="Portrait of {{ page.title | escape }}" fetchpriority="high">
-            </div>
-            <figcaption>
-              <span>{{ author.location | escape }}</span>
-              <span class="profile-links">
-                {% if author.github %}<a href="https://github.com/{{ author.github | escape }}">GitHub</a>{% endif %}
-                {% if author.orcid %}<a href="{{ author.orcid | escape }}">ORCID</a>{% endif %}
-              </span>
-            </figcaption>
-          </figure>
+          <img class="portrait" src="{{ portrait | escape }}" alt="Portrait of {{ page.title | escape }}">
         {% endif %}
-      </section>
-
-      <section class="research" aria-labelledby="research-title">
-        <h2 id="research-title">Research interests</h2>
-        <ul class="research-list">
-          <li>
-            <h3>Encrypted traffic analysis</h3>
-            <p>Detect threats from traffic patterns and flow relationships when payloads are encrypted.</p>
-          </li>
-          <li>
-            <h3>Malicious domain detection</h3>
-            <p>Use DNS behavior and graph learning to identify malicious domain names.</p>
-          </li>
-          <li>
-            <h3>Machine learning for security</h3>
-            <p>Apply deep learning to intrusion detection and network traffic classification.</p>
-          </li>
-        </ul>
       </section>
 
       {% assign recent_publications = site.publications | sort: 'date' | reverse %}
@@ -82,14 +52,16 @@
           <ul class="publication-list">
             {% for publication in recent_publications limit: 3 %}
               <li>
-                <time datetime="{{ publication.date | date: '%Y-%m-%d' }}">{{ publication.date | date: '%Y' }}</time>
-                <div class="publication-details">
-                  <h3><a href="{{ publication.url | relative_url }}">{{ publication.title | escape }}</a></h3>
-                  {% if publication.venue %}<p>{{ publication.venue | escape }}</p>{% endif %}
-                </div>
-                {% if publication.paperurl %}
-                  <a class="paper-link" href="{{ publication.paperurl | relative_url | escape }}" aria-label="Read paper: {{ publication.title | escape }}">Paper</a>
-                {% endif %}
+                <h3><a href="{{ publication.url | relative_url }}">{{ publication.title | escape }}</a></h3>
+                <p class="publication-meta">
+                  {% if publication.venue %}<span>{{ publication.venue | escape }}</span>{% endif %}
+                  <span class="publication-reference">
+                    <time datetime="{{ publication.date | date: '%Y-%m-%d' }}">{{ publication.date | date: '%Y' }}</time>
+                    {% if publication.paperurl %}
+                      <a href="{{ publication.paperurl | relative_url | escape }}" aria-label="Read paper: {{ publication.title | escape }}">Paper</a>
+                    {% endif %}
+                  </span>
+                </p>
               </li>
             {% endfor %}
           </ul>
@@ -102,7 +74,7 @@
         <p>&copy; {{ site.time | date: '%Y' }} {{ page.title | escape }}</p>
         <div class="profile-links">
           <a href="{{ '/sitemap/' | relative_url }}">Sitemap</a>
-          {% if author.email %}<a href="mailto:{{ author.email | escape }}">Email</a>{% endif %}
+          <button id="theme-toggle" type="button" aria-pressed="false" hidden>Dark mode</button>
         </div>
       </div>
     </footer>
