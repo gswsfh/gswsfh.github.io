@@ -21,8 +21,17 @@
         {% endif %}
         <div>
           <h1>{{ page.title | escape }}</h1>
+          {% if page.position %}<p>{{ page.position | escape }}</p>{% endif %}
+          {% if page.advisor.name %}
+            <p>Postdoctoral advisor:
+              {% if page.advisor.url %}
+                <a href="{{ page.advisor.url | escape }}">{{ page.advisor.name | escape }}</a>
+              {% else %}
+                {{ page.advisor.name | escape }}
+              {% endif %}
+            </p>
+          {% endif %}
           <p>Network security and machine learning</p>
-          {% if author.location %}<p>{{ author.location | escape }}</p>{% endif %}
           {% if author.email %}<p>Email: <a href="mailto:{{ author.email | escape }}">{{ author.email | escape }}</a></p>{% endif %}
           <nav class="profile-links" aria-label="Academic links">
             {% for link in site.data.navigation.main %}
