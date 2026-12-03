@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="{{ site.locale | slice: 0, 2 | default: 'en' }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% include seo.html %}
+    <link rel="icon" href="{{ '/images/favicon.ico' | relative_url }}">
+    <link rel="stylesheet" href="{{ '/assets/css/research-home.css' | relative_url }}">
+  </head>
+  <body>
+    {% assign author = site.author %}
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div class="page">
+      <header class="profile">
+        {% if author.avatar %}
+          {% assign portrait = author.avatar %}
+          {% unless portrait contains '://' %}
+            {% assign portrait = portrait | prepend: '/images/' | relative_url %}
+          {% endunless %}
+          <img class="portrait" src="{{ portrait | escape }}" alt="Portrait of {{ page.title | escape }}">
+        {% endif %}
+        <div>
+          <h1>{{ page.title | escape }}</h1>
+          {% if page.position %}<p>{{ page.position | escape }}</p>{% endif %}
+          {% if page.advisor.name %}
+            <p>Postdoctoral advisor:
+              {% if page.advisor.url %}
+                <a href="{{ page.advisor.url | escape }}">{{ page.advisor.name | escape }}</a>
+              {% else %}
+                {{ page.advisor.name | escape }}
+              {% endif %}
+            </p>
+          {% endif %}
+          <p>Network security and machine learning</p>
+          {% if author.email %}<p>Email: <a href="mailto:{{ author.email | escape }}">{{ author.email | escape }}</a></p>{% endif %}
+          <nav class="profile-links" aria-label="Academic links">
+            {% for link in site.data.navigation.main %}
+              <a href="{{ link.url | relative_url }}">{{ link.title | escape }}</a>
+            {% endfor %}
+            {% if author.github %}<a href="https://github.com/{{ author.github | escape }}">GitHub</a>{% endif %}
+            {% if author.orcid %}<a href="{{ author.orcid | escape }}">ORCID</a>{% endif %}
+          </nav>
+        </div>
+      </header>
+
+      <main id="main">
+        {{ content }}
+
+        {% assign publications = site.publications | sort: 'date' | reverse %}
+        {% if publications.size > 0 %}
+          <section aria-labelledby="publications-title">
+            <h2 id="publications-title">Publications</h2>
+            <ul class="bibliography">
+              {% for publication in publications %}
+                <li>
+                  <a href="{{ publication.url | relative_url }}">{{ publication.title | escape }}</a><br>
+                  {% if publication.venue %}<cite>{{ publication.venue | escape }}</cite>, {% endif %}
+                  <time datetime="{{ publication.date | date: '%Y-%m-%d' }}">{{ publication.date | date: '%Y' }}</time>.
+                  {% if publication.paperurl %}
+                    <a href="{{ publication.paperurl | relative_url | escape }}" aria-label="PDF: {{ publication.title | escape }}">PDF</a>
+                  {% endif %}
+                </li>
+              {% endfor %}
+            </ul>
+          </section>
+        {% endif %}
+
+        {% for section in page.sections %}
+          {% assign entries = section.entries | compact %}
+          {% if entries.size > 0 %}
+            <section>
+              <h2>{{ section.title | escape }}</h2>
+              <ul>
+                {% for entry in entries %}
+                  <li>{{ entry | escape }}</li>
+                {% endfor %}
+              </ul>
+            </section>
+          {% endif %}
+        {% endfor %}
+      </main>
+
+      <footer class="site-footer">
+        <a href="{{ '/sitemap/' | relative_url }}">Sitemap</a>
+        <button id="theme-toggle" type="button" aria-pressed="false" hidden>Dark mode</button>
+      </footer>
+    </div>
+    <script>
+      const themeToggle = document.getElementById('theme-toggle');
+      const colorPreference = window.matchMedia('(prefers-color-scheme: dark)');
+      let theme;
+      try {
+        theme = localStorage.getItem('theme');
+      } catch {}
+
+      function applyTheme() {
+        const dark = theme === 'dark' || (theme !== 'light' && colorPreference.matches);
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+        themeToggle.setAttribute('aria-pressed', String(dark));
+      }
+
+      applyTheme();
+      themeToggle.hidden = false;
+      themeToggle.addEventListener('click', () => {
+        theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        try {
+          localStorage.setItem('theme', theme);
+        } catch {}
+        applyTheme();
+      });
+      colorPreference.addEventListener('change', applyTheme);
+    </script>
+  </body>
+</html>
