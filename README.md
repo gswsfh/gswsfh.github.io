@@ -6,7 +6,7 @@
 
 | 文件 | 内容 |
 | --- | --- |
-| [`index.html`](index.html) | 整个主页：简介、研究方向、论文、专利、教育、荣誉 |
+| [`index.html`](index.html) | 整个主页：简介、研究方向、论文、专利、荣誉、学术服务 |
 | [`assets/style.css`](assets/style.css) | 样式（字体、颜色、间距）；椭圆头像在 `.header img` |
 | [`images/`](images/) | 头像 `profile.jpg`（480×600）和网站图标 `favicon.svg` |
 | [`files/`](files/) | 论文和专利 PDF |
@@ -14,7 +14,7 @@
 
 ## 常见更新
 
-**新增论文**：在 `index.html` 的 Publications 部分，按期刊或会议找到对应的 `<ol class="pubs">`，在最前面复制一个 `<li>…</li>` 并修改标题链接、作者（自己的名字用 `<b>Hao Fu</b>`）和出处。编号是倒序自动生成的。PDF 放到 `files/` 下。
+**新增论文**：在 `index.html` 的 Publications 部分，按预印本、期刊或会议找到对应的 `<ul class="pubs">`，在最前面复制一个 `<li>…</li>` 并修改标题链接、作者（自己的名字用 `<b>Hao Fu</b>`）和出处。论文不编号，按时间倒序排列即可。PDF 放到 `files/` 下。
 
 **修改简介、职位、联系方式**：编辑 `index.html` 开头的 Header 和 About Me 部分。顺手把页面底部的 “Last updated” 改成当前月份。
 

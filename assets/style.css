@@ -41,9 +41,8 @@ ul { margin: 4px 0 8px; padding-left: 22px; }
 li { margin-bottom: 4px; }
 
 /* publications */
-.pubs { margin: 0 0 12px; padding-left: 26px; }
-.pubs li { margin-bottom: 9px; }
-.pubs li::marker { color: #888; }
+.pubs { list-style: none; margin: 0 0 14px; padding-left: 0; }
+.pubs li { margin-bottom: 10px; }
 
 /* "year  item" lists */
 .dated { list-style: none; padding-left: 0; }
