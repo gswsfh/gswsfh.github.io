@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hao Fu · Network Security &amp; Machine Learning</title>
+  <meta name="description" content="Hao Fu is a postdoctoral researcher at Virginia Tech working on encrypted traffic analysis, malicious domain detection, and machine learning for network security.">
+  <meta property="og:title" content="Hao Fu">
+  <meta property="og:description" content="Postdoctoral researcher at Virginia Tech. Network security and machine learning.">
+  <meta property="og:image" content="https://gswsfh.github.io/images/profile.jpg">
+  <meta property="og:type" content="profile">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#top">Hao Fu</a>
+    <nav aria-label="Sections">
+      <a href="#research">Research</a>
+      <a href="#publications">Publications</a>
+      <a href="#patents">Patents</a>
+      <a href="#background">Background</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top" class="wrap">
+
+  <!-- ============ Intro ============ -->
+  <section class="intro">
+    <div class="intro-text">
+      <h1>Hao Fu <span class="cjk" lang="zh">付豪</span></h1>
+      <p class="role">Postdoctoral Researcher<br>
+        Department of Computer Science, <a href="https://cs.vt.edu/">Virginia Tech</a></p>
+      <p class="advisor">Working with <a href="https://people.cs.vt.edu/penggao/index.html">Prof. Peng Gao</a></p>
+
+      <p class="lede">
+        I build machine learning systems that find attacks hiding in network traffic.
+        My work focuses on detecting malicious activity in <em>encrypted</em> traffic from flow
+        patterns and relationships, and on identifying malicious domain names from DNS
+        observations with graph learning.
+      </p>
+      <p>
+        I embrace the philosophy of “Research as a Service”: I share papers, source code,
+        datasets, and pre-trained models openly on <a href="https://github.com/gswsfh">GitHub</a>.
+      </p>
+
+      <ul class="links" aria-label="Contact and profiles">
+        <li><a href="mailto:gswsfh@hotmail.com"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m3 6 9 7 9-7" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>Email</a></li>
+        <li><a href="https://github.com/gswsfh"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.5 9.5 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.85-2.34 4.7-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg>GitHub</a></li>
+        <li><a href="https://orcid.org/0009-0001-6873-2609"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 10v7M8.5 7v.01M11.5 10h2.2a3.5 3.5 0 0 1 0 7h-2.2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>ORCID</a></li>
+      </ul>
+    </div>
+
+    <figure class="portrait">
+      <img src="images/profile.jpg" width="480" height="600" alt="Portrait of Hao Fu">
+    </figure>
+  </section>
+
+  <!-- ============ Research ============ -->
+  <section id="research" class="block">
+    <h2>Research</h2>
+    <div class="themes">
+      <article>
+        <h3>Encrypted traffic analysis</h3>
+        <p>Robust, unsupervised detection of malicious encrypted traffic from fine-grained interaction patterns and the relations between flows, built to stay effective against novel and adversarial attacks.</p>
+      </article>
+      <article>
+        <h3>Malicious domain detection</h3>
+        <p>Large-scale DNS measurement and graph / hypergraph learning over domain semantics and behavior, evaluated on billions of real-world resolution records.</p>
+      </article>
+      <article>
+        <h3>LLMs for security</h3>
+        <p>Using and distilling large language models to recognize successful intrusions such as webshell attacks, with an eye on practical deployment.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ Publications ============
+       To add a paper: copy one <li class="pub"> block and edit it.
+       data-type is "journal" or "conference"; put the newest paper first.
+       Wrap your own name in <b class="me">…</b>. -->
+  <section id="publications" class="block">
+    <div class="block-head">
+      <h2>Publications</h2>
+      <div class="filters" role="group" aria-label="Filter publications">
+        <button type="button" class="on" data-filter="all">All</button>
+        <button type="button" data-filter="journal">Journal</button>
+        <button type="button" data-filter="conference">Conference</button>
+        <button type="button" data-filter="first">First author</button>
+      </div>
+    </div>
+
+    <ol class="pubs">
+
+      <li class="pub" data-type="conference" data-year="2026">
+        <span class="venue-tag">IFIP 11.9</span>
+        <div class="pub-body">
+          <a class="pub-title" href="files/CRYPTOMINING_TRAFFIC.pdf">Cryptomining Traffic Detection via Statistical Filtering and Deep Learning</a>
+          <p class="authors">Jinxia Wei, Xizhang Huang, Wei Wan, <b class="me">Hao Fu</b>, Mu Zhu, Yuhai Lu, Chun Long</p>
+          <p class="venue"><i>IFIP WG 11.9 International Conference on Digital Forensics</i>, 2026</p>
+          <div class="pub-actions">
+            <a href="files/CRYPTOMINING_TRAFFIC.pdf">PDF</a>
+            <button type="button" class="abs-toggle" aria-expanded="false">Abstract</button>
+          </div>
+          <p class="abstract" hidden>Mining malware talks to mining pools over encrypted traffic, so detectors trained on traffic metadata often miss new mining samples with different statistics. We propose TELSTM, an LSTM-based model with a novel timestamp embedding that captures more stable mining behavior and generalizes to unseen mining traffic, paired with an LSSVM-based pre-filter for high-speed networks. On simulated campus traffic and real-world mining traffic it reaches a 2.57% false negative rate and a 0.10% false positive rate.</p>
+        </div>
+      </li>
+
+      <li class="pub" data-type="journal" data-year="2025" data-first>
+        <span class="venue-tag strong">TIFS</span>
+        <div class="pub-body">
+          <a class="pub-title" href="files/Flow_Microelement-Driven_Traffic_Relationship_Analysis_Robust_Detection_of_Malicious_Encrypted_Traffic.pdf">Flow Microelement-Driven Traffic Relationship Analysis: Robust Detection of Malicious Encrypted Traffic</a>
+          <p class="authors"><b class="me">Hao Fu</b>, Degang Sun, Jinxia Wei, Wei Wan, Chun Long</p>
+          <p class="venue"><i>IEEE Transactions on Information Forensics and Security</i>, vol. 20, 2025</p>
+          <div class="pub-actions">
+            <a href="files/Flow_Microelement-Driven_Traffic_Relationship_Analysis_Robust_Detection_of_Malicious_Encrypted_Traffic.pdf">PDF</a>
+            <button type="button" class="abs-toggle" aria-expanded="false">Abstract</button>
+          </div>
+          <p class="abstract" hidden>Static detectors for encrypted malicious traffic are easily obfuscated and lose effectiveness as new attacks appear. We propose BSTS-Net, an unsupervised detector based entirely on traffic relations. It introduces traffic microelements to capture fine-grained interaction patterns inside flows, builds a microelement space with a Siamese network optimized for intra-service, inter-service and inter-node relations, and uses a reputation-enhanced dynamic baseline to keep detecting novel anomalies. BSTS-Net exceeds 99.63% F1 on three datasets against seven state-of-the-art methods, and under three adversarial scenarios degrades by only 1% while baselines lose 32.21%.</p>
+        </div>
+      </li>
+
+      <li class="pub" data-type="conference" data-year="2025">
+        <span class="venue-tag">ICDF2C</span>
+        <div class="pub-body">
+          <a class="pub-title" href="files/ShellSight-LLM.pdf">ShellSight-LLM: Detecting Successful Webshell Intrusions via Optimized LLM</a>
+          <p class="authors">Jiadong Wei, Jinxia Wei, Wei Wan, <b class="me">Hao Fu</b>, Yuhai Lu, Chun Long, Degang Sun</p>
+          <p class="venue"><i>EAI International Conference on Digital Forensics &amp; Cyber Crime</i>, 2025</p>
+          <div class="pub-actions">
+            <a href="files/ShellSight-LLM.pdf">PDF</a>
+            <button type="button" class="abs-toggle" aria-expanded="false">Abstract</button>
+          </div>
+          <p class="abstract" hidden>Most webshell detectors do not tell whether an intrusion actually succeeded, and feature-engineered models generalize poorly to new intrusion patterns. ShellSight-LLM uses prompt engineering and in-context learning to convey the key traits of successful webshell intrusions to an LLM, then distills a lightweight model that keeps accuracy while speeding up detection. It reaches 99.76% accuracy and 99.74% F1.</p>
+        </div>
+      </li>
+
+      <li class="pub" data-type="journal" data-year="2025" data-first>
+        <span class="venue-tag">JCRD</span>
+        <div class="pub-body">
+          <a class="pub-title" href="files/Malicious_Domain_Detection_Technology_Based_on_Semantic_Graph_Learning.pdf">Malicious Domain Detection Technology Based on Semantic Graph Learning</a>
+          <p class="authors"><b class="me">Hao Fu</b>, Chun Long, Liangyi Gong, Jinxia Wei, Pan Huang, Yanzhong Lin, Degang Sun</p>
+          <p class="venue"><i>Journal of Computer Research and Development</i>, 62(9): 2298–2314, 2025</p>
+          <div class="pub-actions">
+            <a href="files/Malicious_Domain_Detection_Technology_Based_on_Semantic_Graph_Learning.pdf">PDF</a>
+            <a href="https://doi.org/10.7544/issn1000-1239.202440375">DOI</a>
+            <button type="button" class="abs-toggle" aria-expanded="false">Abstract</button>
+          </div>
+          <p class="abstract" hidden>From 12 months of domain requests on the China Science and Technology Network (3.33 billion records, 6.5 million+ malicious entries across 284 attack types), we find that domain categories separate semantically but overlap in some regions, hurting classifiers. We build a dynamic domain association graph from character-level semantic similarity, filter noise characters by structural similarity, and train a multi-head attention message-passing graph model with node-degree-weighted samples. The method reaches 0.96 average precision and 0.97 recall and adapts well online.</p>
+        </div>
+      </li>
+
+      <li class="pub" data-type="conference" data-year="2024">
+        <span class="venue-tag">ISPA</span>
+        <div class="pub-body">
+          <a class="pub-title" href="files/Robust_Malicious_Domain_Detection_Based_on_Spatio-Temporal_Hypergraph_Networks.pdf">Robust Malicious Domain Detection Based on Spatio-Temporal Hypergraph Networks</a>
+          <p class="authors">Liangyi Gong, K. Lv, Chun Long, <b class="me">Hao Fu</b>, H. Wang, Wei Wan, W. Yang</p>
+          <p class="venue"><i>IEEE International Symposium on Parallel and Distributed Processing with Applications (ISPA)</i>, pp. 2038–2045, 2024</p>
+          <div class="pub-actions">
+            <a href="files/Robust_Malicious_Domain_Detection_Based_on_Spatio-Temporal_Hypergraph_Networks.pdf">PDF</a>
+            <button type="button" class="abs-toggle" aria-expanded="false">Abstract</button>
+          </div>
+          <p class="abstract" hidden>Using 12 months of DNS traffic from a real network with 1 million users, covering 267 attacks that exploit malicious domains, we observe that the differing properties of attack-specific domains make ML detectors unstable. A spatio-temporal hypergraph network models high-order relations among domain properties to improve generalization and robustness, reaching 97% average precision and 98% recall.</p>
+        </div>
+      </li>
+
+      <li class="pub" data-type="journal" data-year="2024">
+        <span class="venue-tag">JCRD</span>
+        <div class="pub-body">
+          <a class="pub-title" href="files/Malicious_Domain_Name_Detection_Method_Based_on_Enhanced_Embedded_Feature_Hypergraph_Learning.pdf">Malicious Domain Name Detection Method Based on Enhanced Embedded Feature Hypergraph Learning</a>
+          <p class="authors">Jinxia Wei, Chun Long, <b class="me">Hao Fu</b>, Liangyi Gong, Jing Zhao, Wei Wan, Pan Huang</p>
+          <p class="venue"><i>Journal of Computer Research and Development</i>, 61(9): 2334–2346, 2024</p>
+          <div class="pub-actions">
+            <a href="files/Malicious_Domain_Name_Detection_Method_Based_on_Enhanced_Embedded_Feature_Hypergraph_Learning.pdf">PDF</a>
+            <a href="https://doi.org/10.7544/issn1000-1239.202330117">DOI</a>
+            <button type="button" class="abs-toggle" aria-expanded="false">Abstract</button>
+          </div>
+          <p class="abstract" hidden>Statistical and association-based detectors fail to represent the global high-order relations between domains. We build a domain hypergraph with a decision tree over spatial statistical features, using its penultimate nodes as hyperedges, then enhance character-embedding features with the hypergraph structure to mine hidden high-order relations. Evaluated on real DNS traffic from the China Science and Technology Network.</p>
+        </div>
+      </li>
+
+      <li class="pub" data-type="journal" data-year="2023">
+        <span class="venue-tag">HTL</span>
+        <div class="pub-body">
+          <a class="pub-title" href="files/recursive_DNS.pdf">A Recursive DNS Identification Method Based on Top-Level Domain Resolution Logs</a>
+          <p class="authors">Anlei Hu, Gaogang Xie, Weiguo Yuan, Jinxia Wei, <b class="me">Hao Fu</b></p>
+          <p class="venue"><i>High Technology Letters</i>, 33(9): 916–926, 2023</p>
+          <div class="pub-actions">
+            <a href="files/recursive_DNS.pdf">PDF</a>
+            <button type="button" class="abs-toggle" aria-expanded="false">Abstract</button>
+          </div>
+          <p class="abstract" hidden>Analyzing query logs from the .CN national top-level DNS, we identify recursive DNS types from observed query behavior rather than character features, distilling logs across multiple dimensions and using unsupervised feature selection for accurate clustering.</p>
+        </div>
+      </li>
+
+      <li class="pub" data-type="conference" data-year="2023">
+        <span class="venue-tag">LCN</span>
+        <div class="pub-body">
+          <a class="pub-title" href="files/Quicksolver_A_lightweight_malicious_domains_detection_system_based_on_adaptive_autoencoder.pdf">Quicksolver: A Lightweight Malicious Domains Detection System Based on Adaptive Autoencoder</a>
+          <p class="authors">Wei Wan, K. Wang, Jinxia Wei, Liangyi Gong, Pan Huang, <b class="me">Hao Fu</b>, Y. Fu</p>
+          <p class="venue"><i>IEEE 48th Conference on Local Computer Networks (LCN)</i>, 2023</p>
+          <div class="pub-actions">
+            <a href="files/Quicksolver_A_lightweight_malicious_domains_detection_system_based_on_adaptive_autoencoder.pdf">PDF</a>
+            <button type="button" class="abs-toggle" aria-expanded="false">Abstract</button>
+          </div>
+          <p class="abstract" hidden>A lightweight detector for large-scale networks that needs only domain-name features, with no DNS traffic or registration data. An improved autoencoder combined with neural networks avoids manual threshold tuning. On three months of ISP data it beats state-of-the-art methods in accuracy and detection time and finds unknown malicious domains across seven attack types.</p>
+        </div>
+      </li>
+
+      <li class="pub" data-type="conference" data-year="2020">
+        <span class="venue-tag">CIBDA</span>
+        <div class="pub-body">
+          <a class="pub-title" href="files/Traffic_Jam_Prediction_Based_on_Analysis_of_Residents_Spatial_Activities.pdf">Traffic Jam Prediction Based on Analysis of Residents’ Spatial Activities</a>
+          <p class="authors">Z. Lv, <b class="me">Hao Fu</b>, W. Tang, X. Chen</p>
+          <p class="venue"><i>International Conference on Computer Information and Big Data Applications (CIBDA)</i>, pp. 37–40, 2020</p>
+          <div class="pub-actions">
+            <a href="files/Traffic_Jam_Prediction_Based_on_Analysis_of_Residents_Spatial_Activities.pdf">PDF</a>
+          </div>
+        </div>
+      </li>
+
+    </ol>
+  </section>
+
+  <!-- ============ Patents ============ -->
+  <section id="patents" class="block">
+    <h2>Patents</h2>
+    <p class="note">Chinese invention patent applications.</p>
+    <ul class="patents">
+      <li><a href="files/CN202410135624_FullTextImage.pdf" lang="zh">攻击流量的识别方法、装置、电子设备及存储介质</a>
+        <span class="en">Method and device for identifying attack traffic</span>
+        <span class="meta">CN 120415755 A · 2025</span></li>
+      <li><a href="files/CN202311342115_FullTextImage.pdf" lang="zh">基于时序超图神经网络的未知恶意域名检测方法</a>
+        <span class="en">Unknown malicious domain detection with temporal hypergraph neural networks</span>
+        <span class="meta">CN 119853931 A · 2025</span></li>
+      <li><a href="files/CN202310166669_FullTextImage.pdf" lang="zh">网络入侵检测方法以及装置、存储介质、电子装置</a>
+        <span class="en">Network intrusion detection method and device</span>
+        <span class="meta">CN 118540077 A · 2024</span></li>
+      <li><a href="files/CN202310166120_FullTextImage.pdf" lang="zh">基于多类特征的恶意域名识别方法</a>
+        <span class="en">Malicious domain identification based on multi-class features</span>
+        <span class="meta">CN 118540076 A · 2024</span></li>
+      <li><a href="files/CN202310154406_FullTextImage.pdf" lang="zh">基于实体关系挖掘的钓鱼攻击域名识别方法、系统和装置</a>
+        <span class="en">Phishing domain identification via entity relation mining</span>
+        <span class="meta">CN 118540075 A · 2024</span></li>
+      <li><a href="files/CN202310140407_FullTextImage.pdf" lang="zh">基于动态超图学习的恶意域名检测方法</a>
+        <span class="en">Malicious domain detection based on dynamic hypergraph learning</span>
+        <span class="meta">CN 118540072 A · 2024</span></li>
+      <li><a href="files/CN202110783150_FullTextImage.pdf" lang="zh">一种基于Yolo的气象卫星云图目标检测方法</a>
+        <span class="en">YOLO-based object detection in meteorological satellite cloud images</span>
+        <span class="meta">CN 113487529 A · 2021</span></li>
+    </ul>
+  </section>
+
+  <!-- ============ Background ============ -->
+  <section id="background" class="block">
+    <h2>Background</h2>
+    <div class="cols">
+      <div>
+        <h3>Positions &amp; Education</h3>
+        <ul class="timeline">
+          <li><span class="when">Now</span><div><b>Postdoctoral Researcher</b>, Virginia Tech<br><span class="sub">Department of Computer Science</span></div></li>
+          <li><span class="when">Ph.D.</span><div><b>University of Chinese Academy of Sciences</b><br><span class="sub">Computer Network Information Center, CAS</span></div></li>
+          <li><span class="when">2021</span><div><b>B.S.</b>, Jilin University</div></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Honors &amp; Awards</h3>
+        <ul class="timeline">
+          <li><span class="when">2025</span><div>National Scholarship for Ph.D. Students</div></li>
+          <li><span class="when">2025</span><div>Pacemaker to Merit Student, Chinese Academy of Sciences</div></li>
+          <li><span class="when">2023–25</span><div>Merit Student, Chinese Academy of Sciences</div></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="wrap footer">
+  <span>© <span id="year">2026</span> Hao Fu</span>
+  <a href="#top">Back to top ↑</a>
+</footer>
+
+<script src="assets/main.js" defer></script>
+</body>
+</html>
