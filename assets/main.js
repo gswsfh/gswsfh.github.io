@@ -1,4 +1,4 @@
-// Publication filters, year dividers, and the active section in the top bar.
+// Publication filters, year dividers, and abstract toggles.
 (function () {
   var list = document.querySelector(".pubs");
   var pubs = Array.prototype.slice.call(document.querySelectorAll(".pub"));
@@ -32,25 +32,13 @@
 
   // Abstract toggles.
   document.querySelectorAll(".abs-toggle").forEach(function (btn) {
-    var abs = btn.closest(".pub-body").querySelector(".abstract");
+    var abs = btn.closest(".pub").querySelector(".abstract");
     btn.addEventListener("click", function () {
       var open = abs.hidden;
       abs.hidden = !open;
       btn.setAttribute("aria-expanded", open);
     });
   });
-
-  // Highlight the section currently in view.
-  var navLinks = document.querySelectorAll(".topbar nav a");
-  if ("IntersectionObserver" in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        navLinks.forEach(function (a) { a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id); });
-      });
-    }, { rootMargin: "-45% 0px -50% 0px" });
-    document.querySelectorAll("main section[id]").forEach(function (s) { io.observe(s); });
-  }
 
   document.getElementById("year").textContent = new Date().getFullYear();
 })();
