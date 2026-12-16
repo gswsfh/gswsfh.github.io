@@ -24,7 +24,6 @@ p { margin: 0 0 8px; }
   border-radius: 50%;           /* oval */
 }
 h1 { font-size: 24px; margin: 0 0 10px; }
-h1 span { font-weight: normal; color: #555; font-size: 20px; }
 .header p { margin: 0 0 12px; }
 
 /* sections */
@@ -46,7 +45,8 @@ li { margin-bottom: 4px; }
 
 /* "year  item" lists */
 .dated { list-style: none; padding-left: 0; }
-.dated span { display: inline-block; min-width: 82px; color: #555; }
+.dated li { padding-left: 82px; text-indent: -82px; }
+.dated span { display: inline-block; width: 82px; text-indent: 0; color: #555; }
 
 .note { color: #666; font-size: 14px; }
 .footer { margin-top: 28px; color: #888; font-size: 13px; }
@@ -55,5 +55,6 @@ li { margin-bottom: 4px; }
   .header .photo { padding-right: 16px; }
   .header img { width: 104px; height: 130px; }
   h1 { font-size: 21px; }
-  .dated span { min-width: 0; margin-right: 6px; }
+  .dated li { padding-left: 48px; text-indent: -48px; }
+  .dated span { width: 48px; }
 }
